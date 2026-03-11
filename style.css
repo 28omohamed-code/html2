@@ -1,0 +1,97 @@
+:root {
+    --bg: #0a0a0a;
+    --text: #ffffff;
+    --accent: #e63946;
+    --gray: #1a1a1a;
+    --glass: rgba(10, 10, 10, 0.8);
+    --transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; cursor: none; }
+body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+/* --- Global Elements --- */
+header {
+    position: fixed; top: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 25px 6%; z-index: 1000;
+    background: var(--glass); backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.logo { font-family: 'Syncopate', sans-serif; font-size: 1.1rem; letter-spacing: 3px; }
+.dot { color: var(--accent); }
+nav ul { display: flex; list-style: none; gap: 30px; }
+nav a { text-decoration: none; color: var(--text); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; transition: 0.3s; }
+nav a.active, nav a:hover { opacity: 1; color: var(--accent); }
+
+.custom-cursor {
+    width: 20px; height: 20px; border: 1.5px solid var(--accent);
+    border-radius: 50%; position: fixed; pointer-events: none;
+    z-index: 9999; transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, background 0.3s ease;
+}
+.cursor-active { transform: translate(-50%, -50%) scale(3); background: rgba(230, 57, 70, 0.1); border-color: transparent; }
+
+/* --- Hero --- */
+.hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('hero-bg.jpg') center/cover;
+}
+.hero-subtitle { font-size: 0.7rem; letter-spacing: 5px; color: var(--accent); margin-bottom: 20px; text-transform: uppercase; }
+.hero-title { font-family: 'Syncopate', sans-serif; font-size: clamp(2rem, 8vw, 5rem); margin-bottom: 40px; }
+.btn-explore { padding: 15px 40px; border: 1px solid white; color: white; text-decoration: none; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.4s; background: transparent; cursor: pointer; }
+.btn-explore:hover { background: white; color: black; }
+
+/* --- Grid (5-Column Layout) --- */
+section { padding: 120px 6% 40px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 300px; grid-gap: 20px; }
+.item { overflow: hidden; background: var(--gray); position: relative; }
+.item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); filter: grayscale(20%); }
+.item:hover img { transform: scale(1.05); filter: grayscale(0); }
+
+.tall { grid-row: span 2; }
+.wide { grid-column: span 2; }
+
+/* Anchor classes for your sketch positions */
+.pos-6 { grid-column: 1; }
+.pos-3 { grid-column: 4; }
+.pos-1 { grid-column: 5; }
+
+/* --- Contact Section --- */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 100px;
+    margin-top: 60px;
+    align-items: start;
+}
+.contact-form { display: flex; flex-direction: column; gap: 30px; }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 15px 0; background: transparent;
+    border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: white; font-family: 'Inter', sans-serif; outline: none; transition: 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--accent); }
+
+.contact-info { display: flex; flex-direction: column; gap: 40px; }
+.info-item span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); margin-bottom: 10px; }
+.info-item p { font-size: 1.2rem; color: white; margin: 0; }
+
+.social-links { display: flex; gap: 20px; }
+.social-links a { color: white; text-decoration: none; opacity: 0.7; transition: 0.3s; }
+.social-links a:hover { color: var(--accent); opacity: 1; }
+
+/* --- Scroll Animations --- */
+.reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* --- Mobile (Very Bottom) --- */
+@media (max-width: 900px) {
+    header { flex-direction: column; gap: 15px; padding: 15px; }
+    .grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .wide, .tall, .pos-6, .pos-3, .pos-1 { grid-column: span 1; grid-row: span 1; }
+    .contact-container { grid-template-columns: 1fr; gap: 50px; }
+    .custom-cursor { display: none; }
+    html { cursor: auto; }
+}
